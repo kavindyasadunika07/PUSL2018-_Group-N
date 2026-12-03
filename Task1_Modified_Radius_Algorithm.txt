@@ -1,0 +1,42 @@
+BEGIN
+
+    Set radius = 0.5
+    Set trial_sizes = [1000, 10000, 100000, 1000000]
+
+    FOR each n in trial_sizes
+
+        Initialize results as an empty list
+
+        REPEAT 10 times
+
+            Set hits = 0
+
+            FOR i = 1 to n
+
+                Generate random x between -1 and 1
+                Generate random y between -1 and 1
+
+                IF x² + y² <= radius² THEN
+                    hits = hits + 1
+                END IF
+
+            END FOR
+
+            Calculate probability = hits / n
+
+            Calculate estimated_pi =
+                (4 × probability) / radius²
+
+            Add estimated_pi to results
+
+        END REPEAT
+
+        Calculate mean_pi from results
+        Calculate mode_pi from results
+
+        Display mean_pi
+        Display mode_pi
+
+    END FOR
+
+END
