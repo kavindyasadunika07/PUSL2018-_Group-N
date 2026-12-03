@@ -1,0 +1,79 @@
+BEGIN
+
+    SET group_size = 23
+    SET days = 365
+    SET trials = 500
+
+    // Part 1: Exact Probability
+
+    SET probability = 1
+
+    FOR i = 0 TO group_size - 1
+        probability = probability * (days - i) / days
+    END FOR
+
+    exact_probability = 1 - probability
+
+    // Part 2: Birthday Simulation
+
+    SET shared_count = 0
+
+    FOR trial = 1 TO trials
+
+        GENERATE random birthdays for group_size people
+
+        IF duplicate birthdays exist THEN
+            shared_count = shared_count + 1
+        END IF
+
+    END FOR
+
+    estimated_probability = shared_count / trials
+
+    // Part 3: Minimum Group Size
+
+    SET people = 1
+    SET probability = 1
+
+    WHILE probability result <= 0.5
+
+        UPDATE probability using next group size
+        people = people + 1
+
+    END WHILE
+
+    DISPLAY minimum group size
+
+    // Part 4: Simulation Confirmation
+
+    FOR size IN [22, 23]
+
+        SET shared_count = 0
+
+        FOR trial = 1 TO 500
+
+            GENERATE random birthdays for size people
+
+            IF duplicate birthdays exist THEN
+                shared_count = shared_count + 1
+            END IF
+
+        END FOR
+
+        estimated_probability = shared_count / 500
+
+        CALCULATE exact probability
+        CALCULATE absolute difference
+
+        STORE results
+
+    END FOR
+
+    CREATE Excel workbook
+    ADD simulation results
+    ADD probability comparison table
+    CREATE bar chart
+    FORMAT worksheets
+    SAVE Excel workbook
+
+END
